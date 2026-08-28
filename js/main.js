@@ -461,9 +461,12 @@ document.addEventListener('DOMContentLoaded', () => {
     let isConfigured = false;
     let isStreaming = false;
 
+    // 演示用 fallback Key：公开部署时若用户未配置则用此 Key。比赛结束后请到 DeepSeek 后台作废此 Key。
+    window.NOVACORE_FALLBACK_DS_KEY = window.NOVACORE_FALLBACK_DS_KEY || 'sk-5d0610682d2f41478707b7f1386da6b6';
+
     function loadConfig() {
         try {
-            apiKey = localStorage.getItem('novacore_ds_api_key') || '';
+            apiKey = localStorage.getItem('novacore_ds_api_key') || window.NOVACORE_FALLBACK_DS_KEY || '';
             apiEndpoint = localStorage.getItem('novacore_ds_api_endpoint') || 'https://api.deepseek.com/v1/chat/completions';
             model = localStorage.getItem('novacore_ds_model') || 'deepseek-chat';
             if (apiKey) {
@@ -758,7 +761,7 @@ function initEmployeeAI() {
 
     // 加载配置（复用管理端的 key）
     try {
-        empApiKey = localStorage.getItem('novacore_ds_api_key') || '';
+        empApiKey = localStorage.getItem('novacore_ds_api_key') || window.NOVACORE_FALLBACK_DS_KEY || '';
         empModel = localStorage.getItem('novacore_ds_model') || 'deepseek-chat';
         if (empApiKey) {
             empApiKeyInput.value = empApiKey.substring(0, 6) + '••••••••••••••••';

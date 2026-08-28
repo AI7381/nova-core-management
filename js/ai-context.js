@@ -203,9 +203,12 @@ function buildEmployeePersonalContext(user) {
     return ctx;
 }
 
+// 演示用 fallback Key：公开部署时若用户未配置则用此 Key。比赛结束后请到 DeepSeek 后台作废此 Key。
+window.NOVACORE_FALLBACK_DS_KEY = window.NOVACORE_FALLBACK_DS_KEY || 'sk-5d0610682d2f41478707b7f1386da6b6';
+
 // ==================== 统一 AI 调用（带上下文+多轮） ====================
 async function callAIWithConfig(userMessage, scope, user, isEmployee) {
-    const apiKey = localStorage.getItem('novacore_ds_api_key') || '';
+    const apiKey = localStorage.getItem('novacore_ds_api_key') || window.NOVACORE_FALLBACK_DS_KEY || '';
     const model = localStorage.getItem('novacore_ds_model') || 'deepseek-chat';
     if (!apiKey) throw new Error('请先配置 DeepSeek API Key');
 
